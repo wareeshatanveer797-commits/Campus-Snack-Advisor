@@ -1,0 +1,8 @@
+# Compiled programs
+snack_advisor
+snack_advisor.exe
+*.o
+*.exe
+
+# Saved report data created by the program
+weekly_report.txt
