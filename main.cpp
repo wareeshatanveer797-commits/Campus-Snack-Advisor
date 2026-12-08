@@ -52,3 +52,64 @@ Snack snacks[MAX_SNACKS] = {
 // ===== MARKER 2: PASTE PART A1 HERE (Person A) =====
 // ===== MARKER 3: PASTE PART B2 HERE (Person B) =====
 // ===== MARKER 4: PASTE PART A2 HERE (Person A) =====
+// ---------- Input helpers ----------
+int readInt(const char* prompt, int low, int high) {
+    string line;
+    int value;
+    while (true) {
+        cout << prompt;
+        if (!getline(cin, line)) exit(0);
+        stringstream ss(line);
+        if ((ss >> value) && value >= low && value <= high) return value;
+        cout << "Please enter a number from " << low << " to " << high << ".\n";
+    }
+}
+
+void readText(const char* prompt, char* buffer, int size) {
+    string line;
+    cout << prompt;
+    if (!getline(cin, line)) exit(0);
+    strncpy(buffer, line.c_str(), size - 1);
+    buffer[size - 1] = '\0';
+}
+
+void toLower(char* text) {
+    for (int i = 0; text[i] != '\0'; i++)
+        text[i] = tolower((unsigned char)text[i]);
+}
+
+// ---------- Display functions ----------
+void printHeader() {
+    cout << left << setw(4) << "#" << setw(22) << "Snack" << setw(10) << "Category"
+         << setw(8) << "Cal" << setw(12) << "Sugar (g)" << setw(14) << "Protein (g)"
+         << "Price\n";
+    cout << string(70, '-') << "\n";
+}
+
+void printSnack(const Snack* s, int number) {
+    cout << left << setw(4) << number << setw(22) << s->name << setw(10) << s->category
+         << setw(8) << s->calories << setw(12) << s->sugar << setw(14) << s->protein
+         << "PKR " << s->price << "\n";
+}
+
+void showAllSnacks(const Snack* list, int count) {
+    printHeader();
+    for (int i = 0; i < count; i++)
+        printSnack(list + i, i + 1);
+}
+
+void showByCategory(const Snack* list, int count) {
+    char category[12];
+    readText("Enter category (fruit, dairy, nuts, protein): ", category, 12);
+    toLower(category);
+
+    bool found = false;
+    printHeader();
+    for (const Snack* p = list; p < list + count; p++) {
+        if (strcmp(p->category, category) == 0) {
+            printSnack(p, (int)(p - list) + 1);
+            found = true;
+        }
+    }
+    if (!found) cout << "No snacks in that category.\n";
+}
