@@ -47,8 +47,6 @@ Snack snacks[MAX_SNACKS] = {
     {"Chickpea Snack",    "protein", 180,  2,  7, 140},
     {"Chocolate Bar",     "other",   250, 26,  4, 120}
 };
-
-// ===== MARKER 2: PASTE PART A1 HERE (Person A) =====
 // ===== MARKER 3: PASTE PART B2 HERE (Person B) =====
 // ===== MARKER 4: PASTE PART A2 HERE (Person A) =====
 // ---------- Input helpers ----------
@@ -111,4 +109,115 @@ void showByCategory(const Snack* list, int count) {
         }
     }
     if (!found) cout << "No snacks in that category.\n";
+}
+// ---------- Search (pointer-based) ----------
+Snack* findSnackByName(Snack* list, int count, const char* query) {
+    char q[40];
+    strncpy(q, query, 39);
+    q[39] = '\0';
+    toLower(q);
+
+    for (Snack* p = list; p < list + count; p++) {
+        char name[40];
+        strcpy(name, p->name);
+        toLower(name);
+        if (strstr(name, q) != nullptr)
+            return p;
+    }
+    return nullptr;
+}
+
+void searchSnack(Snack* list, int count) {
+    char query[40];
+    readText("Enter part of a snack name: ", query, 40);
+
+    Snack* found = findSnackByName(list, count, query);
+    if (found == nullptr) {
+        cout << "No snack matches \"" << query << "\".\n";
+        return;
+    }
+    printHeader();
+    printSnack(found, (int)(found - list) + 1);
+}
+
+// ---------- Comparison ----------
+void compareSnacks(const Snack* a, const Snack* b) {
+    printHeader();
+    printSnack(a, 1);
+    printSnack(b, 2);
+    cout << "\nComparison:\n";
+    cout << "  Higher protein : " << (a->protein >= b->protein ? a->name : b->name) << "\n";
+    cout << "  Lower sugar    : " << (a->sugar <= b->sugar ? a->name : b->name) << "\n";
+    cout << "  Fewer calories : " << (a->calories <= b->calories ? a->name : b->name) << "\n";
+    cout << "  Cheaper        : " << (a->price <= b->price ? a->name : b->name) << "\n";
+}
+
+// ---------- Recommendations ----------
+int getScore(const Snack* s, int goal) {
+    if (goal == 1) return s->protein * 3 - s->sugar / 2;   // Protein goal
+    if (goal == 2) return s->protein - s->sugar * 2;       // Low-sugar goal
+    return -s->calories;                                   // Low-calorie goal
+}
+
+void recommendSnacks(Snack* list, int count, char history[][40], int* historyCount) {
+    int goal = readInt("Your goal: 1) Protein  2) Low sugar  3) Low calories: ", 1, 3);
+    int budget = readInt("Your maximum budget (PKR): ", 0, 100000);
+
+    Snack* picks[MAX_SNACKS];
+    int scores[MAX_SNACKS];
+    int n = 0;
+
+    for (int i = 0; i < count; i++) {
+        Snack* p = list + i;
+        if (p->price <= budget) {
+            picks[n] = p;
+            scores[n] = getScore(p, goal);
+            n++;
+        }
+    }
+
+    if (n == 0) {
+        cout << "No snacks fit your budget. Try a higher amount.\n";
+        return;
+    }
+
+    // Bubble sort, best score first
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (scores[j] < scores[j + 1]) {
+                int tempScore = scores[j];
+                scores[j] = scores[j + 1];
+                scores[j + 1] = tempScore;
+
+                Snack* tempPtr = picks[j];
+                picks[j] = picks[j + 1];
+                picks[j + 1] = tempPtr;
+            }
+        }
+    }
+
+    int shown = (n < 5) ? n : 5;
+    cout << "\nTop recommendations:\n";
+    printHeader();
+    for (int i = 0; i < shown; i++)
+        printSnack(picks[i], i + 1);
+
+    // Save the best pick to history
+    if (*historyCount < MAX_HISTORY) {
+        strcpy(history[*historyCount], picks[0]->name);
+        (*historyCount)++;
+    } else {
+        for (int i = 0; i < MAX_HISTORY - 1; i++)
+            strcpy(history[i], history[i + 1]);
+        strcpy(history[MAX_HISTORY - 1], picks[0]->name);
+    }
+}
+
+void showHistory(char history[][40], int historyCount) {
+    if (historyCount == 0) {
+        cout << "No recommendations yet.\n";
+        return;
+    }
+    for (int i = 0; i < historyCount; i++)
+        cout << i + 1 << ". " << history[i] << "\n";
 }
