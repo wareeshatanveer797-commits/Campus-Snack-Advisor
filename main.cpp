@@ -48,7 +48,6 @@ Snack snacks[MAX_SNACKS] = {
     {"Chocolate Bar",     "other",   250, 26,  4, 120}
 };
 
-// ===== MARKER 1: PASTE PART B1 HERE (Person B) =====
 // ===== MARKER 2: PASTE PART A1 HERE (Person A) =====
 // ===== MARKER 3: PASTE PART B2 HERE (Person B) =====
 // ===== MARKER 4: PASTE PART A2 HERE (Person A) =====
