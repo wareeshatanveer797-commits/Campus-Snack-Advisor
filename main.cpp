@@ -47,10 +47,6 @@ Snack snacks[MAX_SNACKS] = {
     {"Chickpea Snack",    "protein", 180,  2,  7, 140},
     {"Chocolate Bar",     "other",   250, 26,  4, 120}
 };
-
-// ===== MARKER 2: PASTE PART A1 HERE (Person A) =====
-// ===== MARKER 3: PASTE PART B2 HERE (Person B) =====
-// ===== MARKER 4: PASTE PART A2 HERE (Person A) =====
 // ---------- Input helpers ----------
 int readInt(const char* prompt, int low, int high) {
     string line;
