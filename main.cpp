@@ -291,3 +291,76 @@ bool loadReport(int weekLog[][3]) {
     }
     return true;
 }
+// ---------- Menu ----------
+void printMenu() {
+    cout << "\n===== Campus Snack Advisor =====\n"
+         << " 1. Show all snacks\n"
+         << " 2. Show snacks by category\n"
+         << " 3. Search for a snack\n"
+         << " 4. Compare two snacks\n"
+         << " 5. Get recommendations\n"
+         << " 6. Log a snack I ate\n"
+         << " 7. Show weekly report\n"
+         << " 8. Save weekly report to file\n"
+         << " 9. Load weekly report from file\n"
+         << "10. View recommendation history\n"
+         << " 0. Exit\n";
+}
+
+// ---------- Main ----------
+int main() {
+    int weekLog[DAYS][3] = {{0}};       // all zeros to start
+    char history[MAX_HISTORY][40];
+    int historyCount = 0;
+    int choice;
+
+    cout << "Welcome to Campus Snack Advisor!\n";
+
+    do {
+        printMenu();
+        choice = readInt("Choose an option: ", 0, 10);
+
+        switch (choice) {
+            case 1:
+                showAllSnacks(snacks, MAX_SNACKS);
+                break;
+            case 2:
+                showByCategory(snacks, MAX_SNACKS);
+                break;
+            case 3:
+                searchSnack(snacks, MAX_SNACKS);
+                break;
+            case 4: {
+                int first = readInt("First snack number: ", 1, MAX_SNACKS) - 1;
+                int second = readInt("Second snack number: ", 1, MAX_SNACKS) - 1;
+                compareSnacks(snacks + first, snacks + second);
+                break;
+            }
+            case 5:
+                recommendSnacks(snacks, MAX_SNACKS, history, &historyCount);
+                break;
+            case 6:
+                logSnack(weekLog, snacks, MAX_SNACKS);
+                break;
+            case 7:
+                showWeeklyReport(weekLog);
+                break;
+            case 8:
+                if (saveReport(weekLog)) cout << "Report saved to " << REPORT_FILE << ".\n";
+                else cout << "Could not save the report.\n";
+                break;
+            case 9:
+                if (loadReport(weekLog)) cout << "Report loaded from " << REPORT_FILE << ".\n";
+                else cout << "No saved report found.\n";
+                break;
+            case 10:
+                showHistory(history, historyCount);
+                break;
+            case 0:
+                cout << "Goodbye! Stay healthy.\n";
+                break;
+        }
+    } while (choice != 0);
+
+    return 0;
+}
