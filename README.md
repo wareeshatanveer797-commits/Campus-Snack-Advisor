@@ -6,8 +6,8 @@ A nutrition-based vending recommender for university students. Students choose a
 
 | Name | Registration No. | GitHub Username |
 |------|------------------|-----------------|
-| Member 1 | Wareesha Tanveer | wareeshatanveer797-commits |
-| Member 2 | Fatima Zaheer Warraich | fatimawarraich2007-maker |
+| Wareesha Tanveer | 09-131262-090 | wareeshatanveer797-commits |
+| Fatima Zaheer Warraich | 09-131262-026 | fatimawarraich2007-maker |
 
 ## How to Compile
 
