@@ -48,8 +48,6 @@ Snack snacks[MAX_SNACKS] = {
     {"Chocolate Bar",     "other",   250, 26,  4, 120}
 };
 
-// ===== MARKER 4: PASTE PART A2 HERE (Person A) =====
->>>>>>> e2cdad3043a6e8d48c67b7caf460b03359bb6299
 // ---------- Input helpers ----------
 int readInt(const char* prompt, int low, int high) {
     string line;
@@ -111,8 +109,7 @@ void showByCategory(const Snack* list, int count) {
     }
     if (!found) cout << "No snacks in that category.\n";
 }
-<<<<<<< HEAD
-=======
+
 // ---------- Search (pointer-based) ----------
 Snack* findSnackByName(Snack* list, int count, const char* query) {
     char q[40];
@@ -224,6 +221,7 @@ void showHistory(char history[][40], int historyCount) {
     for (int i = 0; i < historyCount; i++)
         cout << i + 1 << ". " << history[i] << "\n";
 }
+
 // ---------- Daily log (2D array: [day][calories, sugar, protein]) ----------
 void logSnack(int weekLog[][3], Snack* list, int count) {
     int day = readInt("Which day? (1=Mon ... 7=Sun): ", 1, DAYS) - 1;
@@ -291,6 +289,7 @@ bool loadReport(int weekLog[][3]) {
     }
     return true;
 }
+
 // ---------- Menu ----------
 void printMenu() {
     cout << "\n===== Campus Snack Advisor =====\n"
